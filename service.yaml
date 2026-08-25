@@ -5,8 +5,8 @@ description: >
   Proxy email universel XCore.
   Écoute N canaux Redis + events du bus xcore,
   dispatche via ext.email (send / send_template).
-homepage: https://github.com/traoreera/xcore
-repository: https://github.com/traoreera/xcore
+homepage: https://github.com/traoreera/xcoreMailproxy
+repository: https://github.com/traoreera/xcoreMailproxy
 
 config_schema:
   redis_url:
