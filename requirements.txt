@@ -1,1 +1,2 @@
-redis>=5.0.0
+# xcore fournit déjà fastapi, pydantic et pyyaml.
+redis==8.2.1

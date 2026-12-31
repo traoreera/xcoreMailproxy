@@ -10,10 +10,13 @@ Bus xcore "xform.send_email" ──▶
 
 ## Configuration
 
+> `xcore-agent` installe cette extension dans `extensions/xcoremailproxy/` (nom en minuscules) : le chemin
+> `module:` ci-dessous suit ce dossier. Avec un clone manuel, adaptez-le au nom de votre dossier.
+
 ```yaml
 extensions:
   mail_proxy:
-    module: extensions.xcoreMailproxy.main:MailProxyService
+    module: extensions.xcoremailproxy.main:MailProxyService
     config:
       redis_url: ${REDIS_URL}
       channels:
@@ -74,6 +77,10 @@ async def on_load(self):
 ```
 
 ### Actions marketplace (rétrocompatibilité)
+
+Ces actions utilisent des templates `marketplace_*` (voir `constants.py`) que `xmailler` ne fournit pas :
+enregistrez-les d'abord avec `ext.email.add_template(nom, html)`, sinon l'envoi échoue (erreur journalisée).
+
 ```json
 {
   "action": "pipeline_approved",
