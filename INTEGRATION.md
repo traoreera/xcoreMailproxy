@@ -15,7 +15,7 @@ services:
         # ... config xmailler ...
 
     mail_proxy:
-      module: extensions.xmailproxy.main:MailProxyService
+      module: extensions.xcoremailproxy.main:MailProxyService
       config:
         redis_url: ${REDIS_URL}
         admin_emails:

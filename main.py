@@ -36,6 +36,7 @@ Format du message (Redis ou bus) :
 from __future__ import annotations
 
 import asyncio
+import re
 from typing import Any
 
 from xcore.services.base import BaseService, ServiceStatus
@@ -45,6 +46,9 @@ from .dispatch import DispatchMixin
 from .listeners import ListenersMixin
 
 logger = get_logger("xcore.mail_proxy")
+
+# Masque « utilisateur:motdepasse@ » : status() peut être exposé dans /health.
+_CREDENTIALS_RE = re.compile(r"(://)[^/@\s]+@")
 
 
 class MailProxyService(BaseService, DispatchMixin, ListenersMixin):
@@ -173,7 +177,9 @@ class MailProxyService(BaseService, DispatchMixin, ListenersMixin):
             "mode": "pubsub" if self._pubsub_ext else "redis_direct",
             "channels": self._channels,
             "bus_events": self._bus_events,
-            "redis_url": self._redis_url if not self._pubsub_ext else None,
+            "redis_url": (
+                _CREDENTIALS_RE.sub(r"\1***@", self._redis_url) if not self._pubsub_ext else None
+            ),
             "admin_emails": self._admin_emails,
             "email_ext_wired": self._email_ext is not None,
             "pubsub_ext_wired": self._pubsub_ext is not None,
